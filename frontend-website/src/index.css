@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-deep-black: #080510;
+  --bg-dark-purple: #120924;
+  --bg-card: rgba(19, 11, 36, 0.7);
+  --border-glow: rgba(157, 78, 221, 0.2);
+  --border-glow-focus: rgba(157, 78, 221, 0.6);
+  --primary-purple: #9d4edd;
+  --primary-purple-hover: #b5179e;
+  --text-main: #f3f0fc;
+  --text-muted: #a5a1b8;
+  --success-green: #3a506b;
+  --success-neon: #00f5d4;
+  --error-neon: #ff007f;
+  --warn-neon: #ffb703;
+  --font-family-title: 'Outfit', sans-serif;
+  --font-family-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-deep-black);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(157, 78, 221, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(181, 23, 158, 0.15) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: var(--font-family-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-title);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Beautiful custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-purple);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-purple-hover);
+}
+
+/* Base structural layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  backdrop-filter: blur(10px);
+  background: rgba(8, 5, 16, 0.75);
+  border-bottom: 1px solid rgba(157, 78, 221, 0.15);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-family-title);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo-icon {
+  color: var(--primary-purple);
+  filter: drop-shadow(0 0 8px var(--primary-purple));
+}
+
+.logo-text span {
+  background: linear-gradient(135deg, var(--primary-purple), #ff007f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+}
+
+.nav-link.active {
+  color: #fff;
+  background: rgba(157, 78, 221, 0.15);
+  border: 1px solid rgba(157, 78, 221, 0.3);
+}
+
+.nav-link:hover {
+  color: #fff;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Glassmorphism card utility */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glow);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--border-glow-focus);
+  box-shadow: 0 12px 40px 0 rgba(157, 78, 221, 0.15);
+}
+
+/* Neon buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-purple), #b5179e);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-family-title);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  box-shadow: 0 0 15px rgba(157, 78, 221, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(181, 23, 158, 0.7);
+  background: linear-gradient(135deg, #b5179e, #ff007f);
+}
+
+.btn-primary:disabled {
+  background: rgba(157, 78, 221, 0.2);
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #fff;
+  border: 1px solid var(--primary-purple);
+  border-radius: 30px;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-family-title);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-secondary:hover {
+  background: rgba(157, 78, 221, 0.1);
+  border-color: var(--primary-purple-hover);
+}
+
+/* Text glow utilities */
+.glow-purple {
+  text-shadow: 0 0 8px rgba(157, 78, 221, 0.6);
+}
+
+.glow-green {
+  text-shadow: 0 0 8px rgba(0, 245, 212, 0.6);
+}
+
+.glow-red {
+  text-shadow: 0 0 8px rgba(255, 0, 127, 0.6);
+}
+
+/* Code sandbox logs panel */
+.code-console {
+  background: #000;
+  border: 1px solid #333;
+  border-radius: 8px;
+  font-family: 'Courier New', Courier, monospace;
+  padding: 1rem;
+  color: #00ff66;
+  font-size: 0.85rem;
+  max-height: 300px;
+  overflow-y: auto;
+  margin-top: 1rem;
+  box-shadow: inset 0 0 10px rgba(0, 255, 102, 0.2);
+}
+
+.console-line {
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+
+.console-timestamp {
+  color: #888;
+  margin-right: 0.5rem;
+}
+
+/* Loading animations */
+.spinner {
+  border: 3px solid rgba(157, 78, 221, 0.2);
+  border-top: 3px solid var(--primary-purple);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive grid layout */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 992px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

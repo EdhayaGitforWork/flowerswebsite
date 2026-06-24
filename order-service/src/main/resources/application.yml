@@ -1,0 +1,71 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/order_db}
+    username: ${SPRING_DATASOURCE_USERNAME:admin}
+    password: ${SPRING_DATASOURCE_PASSWORD:adminpassword}
+    driver-class-name: org.postgresql.Driver
+    # HikariCP Tuning
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+      connection-timeout: 3000 # 3 seconds (fail fast under load)
+      idle-timeout: 30000
+      max-lifetime: 60000
+      pool-name: FlowersOrderHikariPool
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+# External Service Endpoints
+payment:
+  service:
+    url: ${PAYMENT_SERVICE_URL:http://localhost:8082}
+product:
+  service:
+    url: ${PRODUCT_SERVICE_URL:http://localhost:8083}
+
+# Resilience4j Configurations
+resilience4j:
+  circuitbreaker:
+    instances:
+      paymentService:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 6
+        failure-rate-threshold: 50
+        slow-call-rate-threshold: 50
+        slow-call-duration-threshold: 2000 # 2 seconds
+        wait-duration-in-open-state: 10000 # 10 seconds before transitioning to half-open
+        permitted-number-of-calls-in-half-open-state: 3
+        minimum-number-of-calls: 4
+        automatic-transition-from-open-to-half-open-enabled: true
+  retry:
+    instances:
+      paymentService:
+        max-attempts: 3
+        wait-duration: 500ms
+        retry-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always

@@ -1,0 +1,12 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: payment-service
+
+paypal:
+  client:
+    id: ${PAYPAL_CLIENT_ID:YOUR_PAYPAL_CLIENT_ID}
+    secret: ${PAYPAL_CLIENT_SECRET:YOUR_PAYPAL_CLIENT_SECRET}
+  mode: sandbox
